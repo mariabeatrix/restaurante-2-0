@@ -1,0 +1,92 @@
+name: restaurante-2-0
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: restaurante
+      POSTGRES_USER: restaurante
+      POSTGRES_PASSWORD: restaurante
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U restaurante -d restaurante"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+
+  api:
+    build: ./api
+    command: sh -c "rm -f tmp/pids/server.pid && bundle exec rails db:prepare && bundle exec rails server -b 0.0.0.0 -p 8080"
+    environment:
+      RAILS_ENV: development
+      RAILS_MAX_THREADS: "16"
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_USER: restaurante
+      DB_PASSWORD: restaurante
+      DB_NAME: restaurante
+      RABBIT_HOST: rabbitmq
+      TEMPO_ETAPA_SEGUNDOS: "20"
+      FUNCIONARIO_NUMERO: ${FUNCIONARIO_NUMERO:-280307}
+      FUNCIONARIO_SENHA: ${FUNCIONARIO_SENHA:-guest26}
+      WEBHOOK_URL: http://api:8080/webhook/status
+      WEBHOOK_SECRET: ${WEBHOOK_SECRET:-segredo-de-teste}
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/up"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+
+  worker:
+    build: ./api
+    command: bundle exec rails worker:rodar
+    environment:
+      RAILS_ENV: development
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_USER: restaurante
+      DB_PASSWORD: restaurante
+      DB_NAME: restaurante
+      RABBIT_HOST: rabbitmq
+      TEMPO_ETAPA_SEGUNDOS: "20"
+      WEBHOOK_URL: http://api:8080/webhook/status
+      WEBHOOK_SECRET: ${WEBHOOK_SECRET:-segredo-de-teste}
+    depends_on:
+      api:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  pgdata:
