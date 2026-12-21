@@ -17,11 +17,14 @@ WEBHOOK_SECRET=troque-por-um-segredo-longo
 
 docker compose up --build -d
 
-4. Acesse:
-- Cliente: http://localhost:3000
-- Equipe: http://localhost:3000/funcionario.html
+## Acesso online (teste)
 
-Para desligar, use `docker compose down`.
+- Cliente: https:// https://retirement-head-snowboard-girls.trycloudflare.com 
+- Equipe: https://https://retirement-head-snowboard-girls.trycloudflare.com/funcionario.html
+
+Os links funcionam enquanto o projeto estiver rodando na máquina do autor.
+
+
 
 ## Como funciona
 
