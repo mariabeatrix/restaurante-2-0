@@ -19,8 +19,8 @@ docker compose up --build -d
 
 ## Acesso online (teste)
 
-- Cliente: https:// https://retirement-head-snowboard-girls.trycloudflare.com 
-- Equipe: https://https://retirement-head-snowboard-girls.trycloudflare.com/funcionario.html
+- Cliente: https:// https://authorization-post-amendment-import.trycloudflare.com
+- Equipe: https://https://authorization-post-amendment-import.trycloudflare.com/funcionario.html
 
 Os links funcionam enquanto o projeto estiver rodando na máquina do autor.
 
