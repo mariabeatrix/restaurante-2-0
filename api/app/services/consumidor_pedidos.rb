@@ -1,4 +1,3 @@
-# Lê cada pedido da fila do RabbitMQ e avisa a cozinha.
 class ConsumidorPedidos
   def self.iniciar
     canal = FilaPedidos.conexao.create_channel

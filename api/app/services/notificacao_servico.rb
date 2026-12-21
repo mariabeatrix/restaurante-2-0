@@ -1,7 +1,5 @@
 require "net/http"
 require "json"
-
-# Envia cada mudança de status ao webhook. Falhas aparecem no log e não travam o fluxo.
 class NotificacaoServico
   def self.enviar(pedido_id:, mesa:, status:, mensagem:)
     evento = {

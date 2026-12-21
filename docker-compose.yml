@@ -89,4 +89,4 @@ services:
     restart: unless-stopped
 
 volumes:
-  pgdata:
+  pgdata:HHh

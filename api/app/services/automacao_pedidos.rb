@@ -1,4 +1,3 @@
-# Avança os pedidos sozinhos: cada etapa dura TEMPO_ETAPA_SEGUNDOS.
 class AutomacaoPedidos
   INTERVALO_SEGUNDOS = 2
   MENSAGENS = {
@@ -26,6 +25,5 @@ class AutomacaoPedidos
     NotificacaoServico.enviar(pedido_id: pedido.id, mesa: pedido.mesa,
                               status: proximo, mensagem: MENSAGENS[proximo])
   rescue ActiveRecord::StaleObjectError
-    # Outro processo alterou o pedido primeiro. Tentamos de novo no próximo ciclo.
   end
 end

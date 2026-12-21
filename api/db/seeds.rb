@@ -1,4 +1,3 @@
-# Cardápio inicial. Só insere se a tabela estiver vazia.
 if Produto.none?
   [
     ["Baião de Dois", "PRATO", 36.50],

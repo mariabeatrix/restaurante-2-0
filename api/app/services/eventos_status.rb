@@ -1,4 +1,3 @@
-# Guarda as últimas mudanças de status e repassa cada uma às telas da equipe conectadas.
 class EventosStatus
   LIMITE = 200
 

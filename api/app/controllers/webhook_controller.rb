@@ -1,8 +1,6 @@
 class WebhookController < ApplicationController
   before_action :validar_segredo, only: :receber
   before_action :exigir_equipe, only: :historico
-
-  # Recebe cada mudança de status enviada pelo worker e pela própria API
   def receber
     EventosStatus.registrar(params.permit(:pedidoId, :mesa, :status, :mensagem, :ocorridoEm).to_h)
     head :accepted

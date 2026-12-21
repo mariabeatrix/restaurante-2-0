@@ -16,9 +16,6 @@ class ApplicationController < ActionController::API
   end
 
   private
-
-  # Só deixa passar quem entrou na área da equipe.
-  # O token vem no cabeçalho Authorization ou na URL (usado pelo canal de tempo real).
   def exigir_equipe
     token = request.headers["Authorization"].to_s.delete_prefix("Bearer ").presence || params[:token]
     return if AutenticacaoServico.token_valido?(token)

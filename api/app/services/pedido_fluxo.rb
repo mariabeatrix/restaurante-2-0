@@ -1,4 +1,3 @@
-# Regras das ações da cozinha e do garçom. Cada ação confere o pedido antes de mudar o status.
 class PedidoFluxo
   class << self
     def marcar_item_em_preparo(pedido_id, item_id)

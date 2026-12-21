@@ -1,4 +1,3 @@
-# Login da equipe: guarda só o hash da senha, bloqueia após 5 erros e emite tokens com validade de 8 horas.
 class AutenticacaoServico
   NUMERO = ENV.fetch("FUNCIONARIO_NUMERO", "280307")
   HASH_SENHA = BCrypt::Password.create(ENV.fetch("FUNCIONARIO_SENHA", "guest26"))
